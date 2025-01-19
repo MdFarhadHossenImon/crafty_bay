@@ -12,7 +12,13 @@ class Urls {
   static String createProfile = '$baseUrl/CreateProfile';
   static String bannerListUrl = '$baseUrl/ListProductSlider';
   static String categoryListUrl = '$baseUrl/CategoryList';
+
   static  String productListByRemarkUrl(String remark) =>
    '$baseUrl/ListProductByRemark/$remark';
+  static  String productListByCategoryUrl(int categoryId) =>
+      '$baseUrl/ListProductByCategory/$categoryId';
+
+  static  String productDetailsUrl(int productId) =>
+      '$baseUrl/ProductDetailsById/$productId';
   }
 

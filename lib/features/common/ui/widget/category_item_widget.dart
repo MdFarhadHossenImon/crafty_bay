@@ -1,10 +1,8 @@
-
 import 'package:crafty_bay/app/app_colors.dart';
 import 'package:crafty_bay/features/product/ui/screen/product_list_screen.dart';
 import 'package:flutter/material.dart';
 
 import '../../data/models/category_model.dart';
-
 
 class CategoryItemWidget extends StatelessWidget {
   const CategoryItemWidget({
@@ -18,8 +16,14 @@ class CategoryItemWidget extends StatelessWidget {
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pushNamed(context, ProductListScreen.name,
-            arguments: 'Computer');
+        Navigator.pushNamed(
+          context,
+          ProductListScreen.name,
+          arguments: {
+            'categoryName': categoryModel.categoryName ?? '',
+            'categoryId': categoryModel.id!,
+          },
+        );
       },
       child: Column(
         children: [
