@@ -7,6 +7,9 @@ import 'package:crafty_bay/features/common/data/controllers/auth_controller.dart
 import 'package:crafty_bay/features/common/ui/controllers/category_list_controller.dart';
 import 'package:crafty_bay/features/common/ui/controllers/main_bottom_nav_controller.dart';
 import 'package:crafty_bay/features/home/ui/controller/home_banner_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/new_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/popular_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/special_product_list_controller.dart';
 import 'package:get/get.dart';
 
 class ControllerBinder extends Bindings {
@@ -21,5 +24,8 @@ class ControllerBinder extends Bindings {
     Get.put(CompleteProfileController());
     Get.put(HomeBannerListController());
     Get.put(CategoryListController());
+    Get.put(PopularProductListController());
+    Get.put(SpecialProductListController());
+    Get.put(NewProductListController());
   }
 }

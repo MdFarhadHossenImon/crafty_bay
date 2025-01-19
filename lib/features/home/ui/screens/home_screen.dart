@@ -1,7 +1,11 @@
 
 
+import 'package:crafty_bay/features/common/data/models/product_model.dart';
 import 'package:crafty_bay/features/common/ui/controllers/main_bottom_nav_controller.dart';
 import 'package:crafty_bay/features/home/ui/controller/home_banner_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/new_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/popular_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/special_product_list_controller.dart';
 import 'package:crafty_bay/features/home/ui/widgets/home_carousel_slider.dart';
 import 'package:crafty_bay/features/home/ui/widgets/home_section_header.dart';
 import 'package:crafty_bay/features/home/ui/widgets/search_bar.dart';
@@ -86,36 +90,63 @@ class _HomeScreenState extends State<HomeScreen> {
                 onTap: () {},
               ),
               const SizedBox(height: 8),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: _getProductList(),
-                ),
-              ),
+              GetBuilder<PopularProductListController>(builder: (controller) {
+                if (controller.inProgress) {
+                  return const SizedBox(
+                    height: 200,
+                    child: CenteredCircularProgressIndicator(),
+                  );
+                }
+
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: _getProductList(controller.productList),
+                  ),
+                );
+              }),
               const SizedBox(height: 16),
               HomeSectionHeader(
                 title: 'Special',
                 onTap: () {},
               ),
               const SizedBox(height: 8),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: _getProductList(),
-                ),
-              ),
+              GetBuilder<SpecialProductListController>(builder: (controller) {
+                if (controller.inProgress) {
+                  return const SizedBox(
+                    height: 200,
+                    child: CenteredCircularProgressIndicator(),
+                  );
+                }
+
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: _getProductList(controller.productList),
+                  ),
+                );
+              }),
               const SizedBox(height: 16),
               HomeSectionHeader(
                 title: 'New',
                 onTap: () {},
               ),
               const SizedBox(height: 8),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: _getProductList(),
-                ),
-              ),
+              GetBuilder<NewProductListController>(builder: (controller) {
+                if (controller.inProgress) {
+                  return const SizedBox(
+                    height: 200,
+                    child: CenteredCircularProgressIndicator(),
+                  );
+                }
+
+                return SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: _getProductList(controller.productList),
+                  ),
+                );
+              }),
             ],
           ),
         ),
@@ -138,17 +169,19 @@ class _HomeScreenState extends State<HomeScreen> {
     return categoryList;
   }
 
-  List<Widget> _getProductList() {
-    List<Widget> productList = [];
-    for (int i = 0; i < 10; i++) {
-      productList.add(
-        const Padding(
-          padding: EdgeInsets.only(right: 16),
-          child: ProductItemWidget(),
+  List<Widget> _getProductList(List<ProductModel> productList) {
+    List<Widget> list = [];
+    for (int i = 0; i < productList.length; i++) {
+      list.add(
+         Padding(
+          padding: const EdgeInsets.only(right: 16),
+          child: ProductItemWidget(
+            productModel: productList[i],
+          ),
         ),
       );
     }
-    return productList;
+    return list;
   }
 
   AppBar _buildAppBar() {

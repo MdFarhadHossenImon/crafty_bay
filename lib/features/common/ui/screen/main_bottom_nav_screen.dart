@@ -2,6 +2,9 @@ import 'package:crafty_bay/features/Categories/ui/screens/category_list_screen.d
 import 'package:crafty_bay/features/cart/ui/screens/cart_screen.dart';
 import 'package:crafty_bay/features/common/ui/controllers/main_bottom_nav_controller.dart';
 import 'package:crafty_bay/features/home/ui/controller/home_banner_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/new_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/popular_product_list_controller.dart';
+import 'package:crafty_bay/features/home/ui/controller/special_product_list_controller.dart';
 import 'package:crafty_bay/features/home/ui/screens/home_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -34,6 +37,9 @@ class _MainBottomNavScreenState extends State<MainBottomNavScreen> {
     super.initState();
     _homeBannerListController.getHomeBannerList();
     Get.find<CategoryListController>().getCategoryList();
+    Get.find<PopularProductListController>().getProductList();
+    Get.find<SpecialProductListController>().getProductList();
+    Get.find<NewProductListController>().getProductList();
   }
 
   @override
