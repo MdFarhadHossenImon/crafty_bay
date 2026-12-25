@@ -12,13 +12,17 @@
 ![REST API](https://img.shields.io/badge/Backend-REST%20API-07ADAE)
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20iOS-3DDC84?logo=android&logoColor=white)
 
+### 🚀 [Open the live demo](https://mdfarhadhossenimon.netlify.app/crafty-bay/)
+
+The demo uses sample data. Enter any email, then the code **123456**.
+
 </div>
 
 ---
 
 ## 📌 About
 
-**Crafty Bay** is an online shopping app made while learning Flutter at **Ostad**. It follows a **feature-first folder structure**, uses **GetX** for state management, dependency injection and navigation, and talks to a live REST API for authentication and user profiles.
+**Crafty Bay** is an online shopping app made while learning Flutter at **Ostad**. It follows a **feature-first folder structure**, uses **GetX** for state management, dependency injection and navigation, and talks to a REST API for authentication and user profiles.
 
 ## ✨ Features
 
@@ -63,6 +67,8 @@ Base URL: `https://ecommerce-api.codesilicon.com/api`
 | `/VerifyLogin/{email}/{otp}` | GET | Verify OTP, get access token |
 | `/ReadProfile` | GET | Fetch user profile |
 | `/CreateProfile` | POST | Create user profile |
+
+> ⚠️ This course server was offline when last checked in December 2026, so run the app in demo mode (see below).
 
 ## 🏗️ Architecture
 
@@ -112,6 +118,9 @@ flutter pub get
 
 # Run on a device or emulator
 flutter run
+
+# Run with sample data, without the server (login code: 123456)
+flutter run --dart-define=DEMO_MODE=true
 ```
 
 **Requirements:** Flutter SDK with Dart `>=3.4.3`.

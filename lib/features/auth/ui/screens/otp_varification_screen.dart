@@ -6,6 +6,7 @@ import 'package:crafty_bay/features/auth/ui/controller/otp_verification_controll
 import 'package:crafty_bay/features/auth/ui/screens/complete_profile_screen.dart';
 import 'package:crafty_bay/features/common/ui/screen/main_bottom_nav_screen.dart';
 import 'package:crafty_bay/features/common/ui/widget/app_logo_widget.dart';
+import 'package:crafty_bay/Services/network_caller/demo_client.dart';
 import 'package:crafty_bay/features/common/ui/widget/snack_bar_message.dart';
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
@@ -78,7 +79,9 @@ class _OtpVarificationScreenState extends State<OtpVarificationScreen> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(
-                'A 6 digit OTP Code has been sent',
+                demoMode
+                    ? 'Demo mode: the code is $demoOtp'
+                    : 'A 6 digit OTP Code has been sent',
                 style: Theme.of(context)
                     .textTheme
                     .bodyLarge

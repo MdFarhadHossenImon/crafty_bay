@@ -1,6 +1,7 @@
 import 'package:crafty_bay/features/auth/ui/controller/email_verification_controller.dart';
 import 'package:crafty_bay/features/auth/ui/screens/otp_varification_screen.dart';
 import 'package:crafty_bay/features/common/ui/widget/app_logo_widget.dart';
+import 'package:crafty_bay/Services/network_caller/demo_client.dart';
 import 'package:crafty_bay/features/common/ui/widget/snack_bar_message.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
@@ -49,7 +50,9 @@ class _EmailVarificationScreenState extends State<EmailVarificationScreen> {
                 style: Theme.of(context).textTheme.titleLarge,
               ),
               Text(
-                'Please enter your email address',
+                demoMode
+                    ? 'Demo mode: enter any email address'
+                    : 'Please enter your email address',
                 style: Theme.of(context)
                     .textTheme
                     .bodyLarge
